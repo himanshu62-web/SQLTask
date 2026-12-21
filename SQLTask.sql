@@ -16,7 +16,7 @@ supplier_Revenue,
 Concat(ROUND(supplier_Revenue * 100 /SUM(supplier_Revenue) OVER(),2), '%'
 )AS share_pct  
 FROM (  -- Calculate revenue for each supplier
-SELECT 
+SELECT -- 
 s.supplier_id,
 s.supplier_name,
 sum(oi.total_amount) AS supplier_Revenue
@@ -33,8 +33,28 @@ ON oi.order_id = o.order_id
   WHERE o.order_status = 'Completed'
   GROUP BY s.supplier_id,s.supplier_name
 
-) AS supplier_total
-)AS supplier_shares  
+) AS supplier_total -- firstsubquey 
+)AS supplier_shares
+
 WHERE share_pct >= 5 
 
 ORDER BY share_pct DESC; 
+
+
+
+SELECT * FROM order_item_3nf oin 
+SELECT * FROM order_3nf 
+\
+
+
+
+
+
+
+
+
+
+
+
+
+
